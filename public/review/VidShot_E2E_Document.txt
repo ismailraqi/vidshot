@@ -1,0 +1,5 @@
+VidShot document download check
+
+This original text file is provided by VidShot for testing supported document downloads.
+It contains no personal data, external media, or third-party copyrighted material.
+After downloading, find VidShot_E2E_Document.txt in Downloads, then rename it or move it into a folder.

@@ -1,39 +1,24 @@
 ---
 layout: ../../layouts/Guide.astro
-title: How to watch videos offline
-description: Prepare your VidShot downloads before you disconnect, then watch saved videos offline with playback controls for iPhone and iPad.
-readingTime: 3 MIN READ
+title: How to play existing videos
+description: Keep playing completed videos already in your VidShot library, and understand when web playback needs a connection.
+readingTime: 2 MIN READ
 ---
 
-A saved video is ready for the moments when streaming is inconvenient: a journey, a quiet break, or a place without a reliable connection. The key is to finish downloading before you go offline.
+Completed videos already in your library remain playable. This release does not download website video, audio, or images and does not import videos. A new user’s library starts empty.
 
-## Get ready while you are connected
+## Open an existing file
 
-First, [save a supported video](/guides/save-supported-videos/) in VidShot. Wait for the download to finish, then find it in **Downloads**. Play it briefly to check that the file opens correctly.
+In **Downloads**, open a completed video already on your device. Check it plays before relying on offline access. An unfinished or unavailable file may not play. Opening the original website still requires a network connection.
 
-For a useful final check, disconnect from Wi-Fi and mobile data and open the saved file again. Do this before you leave, so you have time to resolve an incomplete download.
+## Playback controls
 
-## Open your video from Downloads
+The existing-file player supports playback speed, a sleep timer, background playback, and Picture in Picture where the device and content support them. Existing-video editing and export actions remain available where applicable; advanced tools require Premium.
 
-Use the copy in your Downloads library when you want to watch offline. Opening the original website in the browser still needs a connection; your saved file is the one to play.
+Supported web video can also play in the browser. Website restrictions, formats, device support, and connectivity affect web playback and Picture in Picture.
 
-If you cannot find a video, check the folder you selected when downloading. Clear names and a small set of folders help—see [how to organize your downloads](/guides/organize-downloads/).
+## Keep existing files safe
 
-## Make playback fit your moment
+Organize files with [folders and file actions](/guides/organize-downloads/). Export copies you want to keep before deleting anything. Do not delete a video expecting to download or import a replacement through this release.
 
-VidShot includes several ways to enjoy saved videos:
-
-- **Picture in Picture:** keep the video in a floating player while you use another app.
-- **Background play:** keep playback going in the background or while your screen is locked.
-- **Playback speed:** choose a speed that suits what you are watching.
-- **Sleep timer:** set a timer when you want playback to stop after a while.
-
-You can use the app on iPhone or iPad. Save the videos you want on the device you plan to use; these guides do not assume that downloads automatically sync between devices.
-
-## If a video will not play offline
-
-Reconnect and check whether the download finished. Make sure you are opening the saved file rather than the source page. If the file still will not open, return to the supported source and try downloading it again while connected.
-
-Keep enough free space for the files you want to take with you. When you no longer need a video, review it in Downloads before deleting it.
-
-Visit [support](/support/) for the current launch and contact status.
+If an existing file will not open, keep the original and contact [support](/support/). These guides do not assume that files sync between devices.

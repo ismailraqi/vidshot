@@ -18,7 +18,7 @@ await Promise.all([
 ]);
 // Code-native sharing card; the supplied app icon remains the only raster artwork.
 const card = Buffer.from(
-  `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="630" fill="#fffdf7"/><circle cx="1090" cy="130" r="300" fill="#ffdc4d"/><rect x="63" y="305" width="740" height="41" fill="#ffdc4d"/><g fill="#21231f" font-family="Arial,sans-serif"><text x="66" y="120" font-size="32" font-weight="700">VidShot.</text><text x="60" y="250" font-size="89" font-weight="700">Save it now.</text><text x="60" y="342" font-size="89" font-weight="700">Watch it later.</text><text x="66" y="435" font-size="28">Save supported videos. Watch offline.</text><text x="66" y="533" font-size="22">For iPhone &amp; iPad</text></g></svg>`,
+  `<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><rect width="1200" height="630" fill="#fffdf7"/><circle cx="1090" cy="130" r="300" fill="#ffdc4d"/><rect x="63" y="305" width="740" height="41" fill="#ffdc4d"/><g fill="#21231f" font-family="Arial,sans-serif"><text x="66" y="120" font-size="32" font-weight="700">VidShot.</text><text x="60" y="250" font-size="89" font-weight="700">Browse. Watch.</text><text x="60" y="342" font-size="89" font-weight="700">Organize.</text><text x="66" y="435" font-size="28">Your browser. Your documents.</text><text x="66" y="533" font-size="22">For iPhone &amp; iPad</text></g></svg>`,
 );
 const socialIcon = await sharp(icon).resize(225, 225).png().toBuffer();
 await sharp(card)

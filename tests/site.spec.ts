@@ -19,7 +19,7 @@ for (const viewport of [
     });
     await page.goto("/");
     await expect(
-      page.getByRole("heading", { name: "Save it now. Watch it later." }),
+      page.getByRole("heading", { name: "Browse. Watch. Organize.", level: 1 }),
     ).toBeVisible();
     await expect(
       page.getByText("Coming soon on the App Store").first(),
@@ -29,31 +29,9 @@ for (const viewport of [
         () => document.documentElement.scrollWidth <= innerWidth,
       ),
     ).toBe(true);
-    const gallery = page.getByRole("region", {
-      name: /VidShot iPhone screenshots/,
-    });
-    await gallery.scrollIntoViewIfNeeded();
-    for (let i = 0; i < 10; i++) {
-      const image = gallery.locator("img").nth(i);
-      await image.scrollIntoViewIfNeeded();
-      await expect
-        .poll(() =>
-          image.evaluate(
-            (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
-          ),
-        )
-        .toBe(true);
-    }
-    await gallery.evaluate((element) => (element.scrollLeft = 0));
-    const tabletImage = page.getByRole("img", { name: /VidShot on iPad/ });
-    await tabletImage.scrollIntoViewIfNeeded();
-    await expect
-      .poll(() =>
-        tabletImage.evaluate(
-          (img: HTMLImageElement) => img.complete && img.naturalWidth > 0,
-        ),
-      )
-      .toBe(true);
+    await expect(page.locator(".feature-card")).toHaveCount(6);
+    await expect(page.locator('img[src*="saved"], img[src*="vault"], .screenshot-gallery')).toHaveCount(0);
+    await expect(page.getByText("Website video, audio, and image saving and video imports are not offered.")).toBeVisible();
     await page.evaluate(() => {
       document.documentElement.style.scrollBehavior = "auto";
       window.scrollTo(0, 0);
@@ -69,12 +47,12 @@ for (const viewport of [
       .filter({ hasText: "Can I watch without an internet connection?" })
       .click();
     await expect(
-      page.getByText("See the offline viewing guide."),
+      page.getByText("See the existing-file playback guide."),
     ).toBeVisible();
-    await page.getByText("See the offline viewing guide.").click();
+    await page.getByText("See the existing-file playback guide.").click();
     await expect(
       page.getByRole("heading", {
-        name: "How to watch videos offline",
+        name: "How to play existing videos",
         exact: true,
       }),
     ).toBeVisible();
@@ -102,14 +80,6 @@ test("keyboard access, placeholders, guide links and 404", async ({ page }) => {
   await faq.locator("summary").focus();
   await page.keyboard.press("Enter");
   await expect(faq).toHaveAttribute("open", "");
-  const gallery = page.getByRole("region", {
-    name: /VidShot iPhone screenshots/,
-  });
-  await gallery.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect
-    .poll(() => gallery.evaluate((element) => element.scrollLeft))
-    .toBeGreaterThan(0);
   await page.goto("/guides/");
   for (const slug of [
     "save-supported-videos",
@@ -139,7 +109,7 @@ test("keyboard access, placeholders, guide links and 404", async ({ page }) => {
     page.getByRole("heading", { name: "This one isn’t in the library." }),
   ).toBeVisible();
   await page.getByRole("link", { name: /Back to VidShot/ }).click();
-  await expect(page.locator("h1")).toHaveText("Save it now.Watch it later.");
+  await expect(page.locator("h1")).toHaveText("Browse. Watch.Organize.");
 });
 
 for (const viewport of [

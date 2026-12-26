@@ -22,7 +22,7 @@ const sections = [
   { id: 'contact', title: 'Contact' },
 ];
 ---
-<Legal title="Terms of service" description="Terms for using VidShot’s browser, video downloads, offline player, Premium features, and website." updated={legal.termsUpdated} sections={sections} draft={!site.supportEmail}>
+<Legal title="Terms of service" description="Terms for using VidShot’s browser, document downloads, existing-file player, Premium features, and website." updated={legal.termsUpdated} sections={sections} draft={!site.supportEmail}>
   <section id="agreement"><h2>Agreement and scope</h2>
     <p>These terms govern your use of the VidShot app and website provided by {legal.companyName} ("VidShot," "we," "us," or "our"). By using them, you agree to these terms. If you do not agree, discontinue use. Purchase terms presented by Apple and any applicable app license also apply to App Store downloads and purchases.</p>
     {site.launchStatus === 'coming-soon' && <p>The website currently describes an app that is coming soon.</p>}
@@ -36,22 +36,22 @@ const sections = [
     <p>Use the app through authorized distribution channels. Do not redistribute the app, bypass licensing or purchase checks, or interfere with its operation. Restrictions on copying, modification, or reverse engineering apply only to the extent permitted by law and any applicable open-source licenses.</p>
   </section>
   <section id="permitted-use"><h2>Permitted use and content rights</h2>
-    <p>Use VidShot to browse and save content you own or are authorized to access and download. Being able to play a video does not establish permission to copy, edit, export, or share it. You are responsible for any permissions required by the content owner, applicable law, and the source’s terms.</p>
+    <p>Use VidShot to browse websites, watch supported web video, and download supported documents you own or are authorized to access and save. Website video, audio, and image saving and video imports are not offered. Being able to play a video does not establish permission to copy, edit, export, or share it. You are responsible for any permissions required by the content owner, applicable law, and the source’s terms.</p>
     <ul>
       <li>Do not use the app to infringe copyright, privacy, or other rights.</li>
       <li>Do not bypass access controls, paywalls, digital-rights protections, or restrictions imposed by a source.</li>
       <li>Do not use the app for unlawful content, exploitation, harassment, malware distribution, or interference with another service.</li>
       <li>Do not misrepresent VidShot as affiliated with or endorsed by a content platform.</li>
     </ul>
-    <p>VidShot is a browser and media utility. It does not grant rights to third-party content or provide an independent license to the videos you save.</p>
+    <p>VidShot is a browser and file utility. It does not grant rights to third-party content or provide an independent content license.</p>
   </section>
   <section id="features"><h2>Features and availability</h2>
-    <p>Download availability, formats, quality options, and successful playback depend on the source, file, network, device, storage, and software version. A source may change or stop offering a downloadable file. VidShot does not promise compatibility with every website or uninterrupted downloading.</p>
-    <p>Offline playback requires a completed, usable local download. Picture in Picture, background playback, playback speed, sleep timers, folders, trimming, and other tools are subject to device support and the features available in your installed version and plan.</p>
+    <p>Document download availability, formats, and successful web playback depend on the source, file, network, device, storage, and software version. A source may change or stop offering a downloadable file. VidShot does not promise compatibility with every website or uninterrupted downloading.</p>
+    <p>Web playback requires a network connection. Existing completed local videos remain playable offline; this release does not add new videos to the library. Picture in Picture, background playback, playback speed, sleep timers, folders, trimming, and other tools are subject to device support and the features available in your installed version and plan.</p>
     <p>The browser’s content blocker reduces selected webpage advertising and tracking requests. It does not guarantee complete blocking or automatically remove sponsored placements within the app.</p>
   </section>
   <section id="purchases"><h2>Premium and purchases</h2>
-    <p>Some functions require Premium, including video trimming and advanced editing, audio, and compression tools. Features, free-tier limits, available subscription periods, prices, currencies, taxes, and any introductory offer are shown in the app and Apple’s purchase confirmation before you authorize a purchase.</p>
+    <p>The free plan includes three document downloads per rolling 24 hours. Premium provides unlimited document downloads, removal of VidShot’s own ads, and Secret Vault access. Retained video trimming and advanced editing, audio, and compression tools apply to existing videos and may require Premium. Premium does not remove every advertisement on websites. Features, free-tier limits, available subscription periods, prices, currencies, taxes, and any introductory offer are shown in the app and Apple’s purchase confirmation before you authorize a purchase.</p>
     <p>Apple handles App Store payments. Premium access depends on a verified entitlement associated with your Apple Account. If a purchase is pending or cannot be verified, access may not be available until verification succeeds. Use the app’s restore-purchases control with the relevant Apple Account when needed.</p>
     <p>Where an optional rewarded advertisement is offered, the displayed offer and successful reward confirmation determine any additional access. Ad availability and reward delivery are not guaranteed.</p>
   </section>
