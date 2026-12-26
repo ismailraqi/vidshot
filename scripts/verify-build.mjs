@@ -109,16 +109,19 @@ const json = JSON.parse(
 );
 assert.equal(json["@type"], "MobileApplication");
 assert.equal(json.name, "VidShot");
-assert.equal(json.featureList?.length, 10);
+assert.equal(json.featureList?.length, 6);
 assert.ok(
   !("aggregateRating" in json) && !("review" in json) && !("offers" in json),
   "No fabricated rating, review, or price",
 );
-assert.ok(
-  home.includes('type="image/avif"') && home.includes('type="image/webp"'),
-  "Responsive modern screenshot formats",
-);
-assert.ok(home.includes('fetchpriority="high"'), "Hero prioritized");
+assert.ok(!home.includes('screenshot-gallery') && !home.includes('hero-screenshot'), "Retired app captures must not be published");
+assert.ok(home.includes("three document downloads per rolling 24 hours"), "Document allowance must match the app");
+const privacy = await readFile("dist/privacy/index.html", "utf8");
+for (const disclosure of ["www.google.com/s2/favicons", "hostname", "Private-tab favicon loading is disabled", "Firebase App Check", "StoreKit", "Google Mobile Ads"]) {
+  assert.ok(privacy.includes(disclosure), `Privacy disclosure required: ${disclosure}`);
+}
+const documentGuide = await readFile("dist/guides/save-supported-videos/index.html", "utf8");
+assert.ok(documentGuide.includes("How to save documents") && !documentGuide.includes("Choose quality"), "Legacy guide URL must teach the document workflow");
 assert.ok(!/<script[^>]+src=/.test(home), "No client JavaScript shipped");
 const sitemap = await readFile("dist/sitemap.xml", "utf8");
 assert.equal(

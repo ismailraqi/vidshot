@@ -50,7 +50,7 @@ export const site = {
   indexable: Boolean(productionUrl) && env.VERCEL_ENV === "production",
   googleVerification: env.GOOGLE_SITE_VERIFICATION || "",
   description:
-    "Save supported videos, organize your downloads, and watch offline with VidShot for iPhone and iPad.",
+    "Browse websites, watch supported web video, and save and organize documents with VidShot for iPhone and iPad.",
 };
 
 export const finishedRoutes = [

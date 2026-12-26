@@ -1,6 +1,6 @@
 # VidShot
 
-A static, English-language Astro website for VidShot on iPhone and iPad. It uses the supplied app icon and screenshots, plain CSS, local Manrope fonts, and no browser JavaScript, backend, database, analytics, or third-party embeds.
+A static, English-language Astro website for VidShot on iPhone and iPad. It uses the supplied app icon, plain CSS, local Manrope fonts, and no browser JavaScript, backend, database, analytics, or third-party embeds.
 
 ## Run locally
 
@@ -26,7 +26,7 @@ The build generates responsive AVIF and WebP screenshots, favicons, an Apple tou
 ## Content and configuration
 
 - Home: `src/pages/index.astro`.
-- Confirmed screenshot features: `src/data/features.ts`.
+- Current browser/document features: `src/data/features.ts`.
 - Three Markdown guides: `src/pages/guides/`.
 - Configuration and finished sitemap routes: `src/config/site.ts`.
 - Shared metadata, header, and footer: `src/layouts/Base.astro`.
@@ -52,7 +52,7 @@ The home page, guide index, and three guides are complete. They are indexable on
 
 Support and the 404 page emit `noindex, follow`. Privacy and terms contain the published policy text. Production and Preview use the owner-confirmed contact `cs.ismailrq@gmail.com` through `SUPPORT_EMAIL`; the provider name is VidShot. The production legal pages are indexable and enter the sitemap. Preview builds remain excluded throughout. The completed support page provides help and contact information; Vercel keeps its `X-Robots-Tag` exclusion. Unconfigured local builds retain contact-pending placeholders instead of inventing an address.
 
-The app schema contains only confirmed fields and all ten shown features. It omits unknown price, ratings, reviews, version, publisher, and minimum OS version. This is truthful Schema.org markup; it does **not** meet Google’s software-app rich-result requirements without confirmed price and review/rating information. See [Google’s software-app guidance](https://developers.google.com/search/docs/appearance/structured-data/software-app).
+The app schema contains only confirmed fields and the six current feature groups. It omits unknown price, ratings, reviews, version, publisher, and minimum OS version. This is truthful Schema.org markup; it does **not** meet Google’s software-app rich-result requirements without confirmed price and review/rating information. See [Google’s software-app guidance](https://developers.google.com/search/docs/appearance/structured-data/software-app).
 
 ## Hosting status
 
@@ -84,6 +84,12 @@ After production is live, add a URL-prefix property for the actual origin in [Go
 
 ## Verification artifacts
 
-`npm run verify` checks every built page for unique metadata, semantic headings, local links, image attributes, canonicals, indexing rules, and truthful app schema. Eight Playwright tests cover phone/tablet/desktop layouts, all ten gallery image loads, FAQ interaction, guides, keyboard skip navigation, privacy and terms contents/contact links, the support placeholder, and the 404.
+`npm run verify` checks every built page for unique metadata, semantic headings, local links, image attributes, canonicals, indexing rules, and truthful app schema. Eight Playwright tests cover phone/tablet/desktop layouts, the current feature cards and retirement of obsolete captures, FAQ interaction, guides, keyboard skip navigation, privacy and terms contents/contact links, the support placeholder, and the 404.
 
 Playwright screenshots and Lighthouse reports are generated in the ignored `reports/` directory. See `docs/verification.md` for measured results and limitations.
+
+## December 26 readiness corrections
+
+The website now describes browsing, supported web playback, and document downloads. Existing local videos remain playable/editable; this release offers no website media saving or video imports. The legacy `save-supported-videos` guide URL is preserved for old links, with document instructions. Original screenshots remain in `Images/` for history but are no longer imported into published pages; corrected-build owner captures must replace them before any gallery returns. No synthetic app screenshots were introduced.
+
+Privacy now identifies Google favicon hostname requests, shared-session request information, the private-tab exclusion, and manual feedback retention handling. The provider/contact and subscription identities remain unchanged. Production changes are deployed from `fix/app-store-readiness` through the existing Vercel project; `main` is not merged automatically. The plan is still Hobby as verified December 26; the owner must resolve commercial hosting eligibility separately.
